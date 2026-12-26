@@ -7,8 +7,8 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "node init && concurrently -n api,dashboard -c cyan,magenta \"pnpm --filter @aisle/api dev\" \"pnpm --filter @aisle/dashboard dev\"",
-    "build": "node init && pnpm --filter @aisle/api build && pnpm --filter @aisle/dashboard build",
+    "dev": "concurrently -n api,dashboard -c cyan,magenta \"pnpm --filter @aisle/api dev\" \"pnpm --filter @aisle/dashboard dev\"",
+    "build": "pnpm --filter @aisle/api build && pnpm --filter @aisle/dashboard build",
     "db:migrate": "pnpm --filter @aisle/api db:migrate",
     "seed": "pnpm --filter @aisle/api seed",
     "test": "pnpm --filter @aisle/api test"
